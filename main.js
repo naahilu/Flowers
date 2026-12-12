@@ -3,10 +3,10 @@ const GREETING = "Hey you";
 const INVITE = "I made you something. Turn your sound on.";
 const BUTTON = "Open it 💛";
 const MESSAGE = [
-    "My love,",
+    "Dhona,",
     "Real flowers fade, so I made you some that won't.",
     "Every time you open this, they'll bloom again, just for you.",
-    "Yours, always 💛",
+    "Yours always, Naai 💛",
 ];
 const SONG = "img/our-song.mp3"; // put your song in the img folder and change this name
 // ====================================
