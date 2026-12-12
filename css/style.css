@@ -1,100 +1,122 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;1,900&display=swap');
-*{
-    font-family: 'Poppins',cursive;
-}
-body{
+
+/* The words and buttons. The flowers themselves are in main.css. */
+
+.intro,
+.message,
+.music {
+    font-family: 'Poppins', sans-serif;
     color: azure;
-    width: 100%;
-    height: 100vh;
+}
+
+/* ---------- Greeting screen ---------- */
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background-color: black;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    text-align: center;
+    background: #000;
+    transition: opacity 1.2s ease, visibility 1.2s;
 }
-.greetings{
-    font-size: 6rem;
+.intro--gone {
+    opacity: 0;
+    visibility: hidden;
+}
+/* main.css freezes everything until the page starts; the greeting must still glow */
+.container .intro * {
+    animation-play-state: running !important;
+}
+
+.greetings {
+    font-size: clamp(2.5rem, 12vw, 6rem);
+    font-style: italic;
     font-weight: 900;
 }
-.greetings > span{
+.greetings span {
+    display: inline-block;
+    white-space: pre;
     animation: glow 2.5s ease-in-out infinite;
 }
-@keyframes glow{
-    0%, 100%{
+@keyframes glow {
+    0%, 100% {
         color: #fff;
         text-shadow: 0 0 12px #fbff00, 0 0 50px #fbff00, 0 0 100px #fbff00;
     }
-    10%, 90%{
+    10%, 90% {
         color: #696565;
         text-shadow: none;
     }
 }
-.greetings > span:nth-child(2){
-    animation-delay: .2s ;
-}
-.greetings > span:nth-child(3){
-    animation-delay: .4s ;
-}
-.greetings > span:nth-child(4){
-    animation-delay: .6s;
-}
-.greetings > span:nth-child(5){
-    animation-delay: .8s;
-}
 
-.description{
-    font-size: 1.5rem;
-    margin-bottom: 20px;
-}
-
-.button a{
-    text-decoration: none;
-    font-size: 1rem;
-    color: #111;
-}
-
-@media screen and (max-width:574px){
-    .greetings{
-        display: block;
-        font-size: 3rem;
-        font-weight: 500;
-        text-align: center;
-    }
-    .description{
-        font-size: 1rem;
-    }
-    
-    .button a{
-        font-size: .5rem;
-    }
-}
-
-.description{
+.description {
+    font-size: clamp(1rem, 4vw, 1.5rem);
     color: #fbff00;
 }
 
-/* Estilo para el botón */
-.button button {
-    background-color: yellow; /* Fondo amarillo */
-    border: none; /* Sin bordes */
-    padding: 10px 20px; /* Ajusta el relleno según tu preferencia */
-    font-size: 18px; /* Tamaño de fuente */
+.open {
+    font: inherit;
+    font-size: 1.1rem;
+    color: #111;
+    background: yellow;
+    border: none;
+    border-radius: 20px;
+    padding: 12px 28px;
     cursor: pointer;
-    position: relative; /* Necesario para el resplandor */
-    border-radius: 20px; /* Esquinas redondeadas */
-    transition: background-color 0.3s ease-in-out; /* Transición suave para el color de fondo */
-  }
-  
-  /* Estilo para el enlace dentro del botón */
-  .button button a {
-    text-decoration: none; /* Elimina el subrayado del enlace */
-    color: inherit; /* Hereda el color del texto del botón */
-  }
-  
-  /* Efecto de resplandor al pasar el cursor sobre el botón */
-  .button button:hover {
-    background-color: orange; /* Cambia el color de fondo al pasar el mouse a naranja */
-    box-shadow: 0 0 10px yellow, 0 0 20px yellow, 0 0 30px yellow; /* Efecto de resplandor amarillo */
-  }
-  
-  
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+.open:hover,
+.open:focus-visible {
+    background: orange;
+    box-shadow: 0 0 10px yellow, 0 0 20px yellow, 0 0 30px yellow;
+}
+
+/* ---------- Note above the flowers ---------- */
+.message {
+    position: fixed;
+    top: 4vmin;
+    left: 0;
+    right: 0;
+    z-index: 150;
+    padding: 0 1.25rem;
+    text-align: center;
+    font-size: clamp(0.9rem, 2.6vmin, 1.4rem);
+    line-height: 1.6;
+    text-shadow: 0 0 8px #000, 0 0 16px #000;
+    pointer-events: none;
+}
+.message p {
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+.message--shown p {
+    opacity: 1;
+}
+/* one line after another, once the flowers have bloomed */
+.message--shown p:nth-child(1) { transition-delay: 3s; }
+.message--shown p:nth-child(2) { transition-delay: 5s; }
+.message--shown p:nth-child(3) { transition-delay: 7s; }
+.message--shown p:nth-child(4) { transition-delay: 9s; }
+
+/* ---------- Music on/off ---------- */
+.music {
+    position: fixed;
+    right: 14px;
+    bottom: 14px;
+    z-index: 150;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 0, 0.5);
+    background: rgba(0, 0, 0, 0.6);
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+.music[hidden] {
+    display: none;
+}
