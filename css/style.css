@@ -62,13 +62,18 @@ body {
 }
 
 .greetings {
-    font-size: clamp(2.5rem, 12vw, 6rem);
+    font-size: clamp(2rem, min(12vw, 13vh), 5.5rem);
     font-style: italic;
     font-weight: 900;
+    line-height: 1.25;
+    text-wrap: balance;
 }
-.greetings span {
+.greetings .word {
     display: inline-block;
-    white-space: pre;
+    white-space: nowrap;
+}
+.greetings .letter {
+    display: inline-block;
     animation: glow 2.5s ease-in-out infinite;
 }
 @keyframes glow {
@@ -145,7 +150,7 @@ body {
 }
 
 /* the greeting stops animating once it has faded away */
-.intro--gone .greetings span {
+.intro--gone .greetings .letter {
     animation: none;
 }
 

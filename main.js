@@ -1,5 +1,5 @@
 // ====== CHANGE YOUR WORDS HERE ======
-const GREETING = "Hey you";
+const GREETING = "Happy 4 Months Dhona";
 const INVITE = "I made you something. Turn your sound on.";
 const BUTTON = "Open it 💛";
 const MESSAGE = [
@@ -15,12 +15,20 @@ const $ = (selector) => document.querySelector(selector);
 
 const greeting = $(".greetings");
 greeting.setAttribute("aria-label", GREETING);
-[...GREETING].forEach((letter, i) => {
-    const span = document.createElement("span");
-    span.textContent = letter;
-    span.setAttribute("aria-hidden", "true");
-    span.style.animationDelay = `${i * 0.2}s`;
-    greeting.append(span);
+// each letter glows in turn; letters are grouped so a word never splits across lines
+let count = 0;
+GREETING.split(" ").forEach((text) => {
+    const word = document.createElement("span");
+    word.className = "word";
+    word.setAttribute("aria-hidden", "true");
+    [...text].forEach((letter) => {
+        const span = document.createElement("span");
+        span.className = "letter";
+        span.textContent = letter;
+        span.style.animationDelay = `${count++ * 0.12}s`;
+        word.append(span);
+    });
+    greeting.append(word, " ");
 });
 
 $(".description").textContent = INVITE;
