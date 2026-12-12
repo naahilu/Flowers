@@ -9,6 +9,34 @@
     color: azure;
 }
 
+/* ---------- Phones and iPads ---------- */
+/* Pin the page to the visible screen: nothing can scroll or bounce, and
+   Safari's toolbars can't cover the bottom of the flowers. */
+html {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: #000;
+}
+body {
+    position: fixed;
+    inset: 0;
+    min-height: 0;
+    overflow: clip; /* unlike "hidden", this can't be scrolled at all */
+    touch-action: none; /* no swiping or zooming the picture around */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+/* a barely visible blur that is costly to draw on sharp phone screens */
+@media (pointer: coarse) {
+    .night {
+        filter: none;
+    }
+}
+
 /* ---------- Greeting screen ---------- */
 .intro {
     position: fixed;
@@ -91,6 +119,7 @@
     pointer-events: none;
 }
 .message p {
+    text-wrap: balance;
     opacity: 0;
     transition: opacity 2s ease;
 }
@@ -102,6 +131,23 @@
 .message--shown p:nth-child(2) { transition-delay: 5s; }
 .message--shown p:nth-child(3) { transition-delay: 7s; }
 .message--shown p:nth-child(4) { transition-delay: 9s; }
+
+/* Phone held sideways: smaller flowers so the note sits above them */
+@media (orientation: landscape) and (max-height: 500px) {
+    .flowers {
+        transform: scale(0.62);
+    }
+    .message {
+        top: 8px;
+        font-size: 13px;
+        line-height: 1.4;
+    }
+}
+
+/* the greeting stops animating once it has faded away */
+.intro--gone .greetings span {
+    animation: none;
+}
 
 /* ---------- Music on/off ---------- */
 .music {
